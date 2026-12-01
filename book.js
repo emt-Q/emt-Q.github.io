@@ -12,8 +12,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const canvas = $("depth"), ladder = $("ladder"), status = $("book-status");
-  const qiFill = $("qi-fill"), qiVal = $("qi-val"), tickPx = $("tick-px"), tickDir = $("tick-dir");
-  const tape = $("tape"), orderBox = $("order");
+  const qiFill = $("qi-fill"), qiVal = $("qi-val"), orderBox = $("order");
   if (!canvas) return;
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -245,36 +244,35 @@
     qiFill.style.left = qi >= 0 ? "50%" : 50 + qi * 50 + "%";
     qiFill.style.width = Math.abs(qi) * 50 + "%";
     qiFill.style.background = qi >= 0 ? BID : ASK;
-    tickPx.textContent = fmt(mp);
-    if (lastMid !== null && mp !== lastMid) {
-      tickDir.textContent = mp > lastMid ? "▲" : "▼";
-      tickDir.className = "dir " + (mp > lastMid ? "up" : "down");
-    }
     lastMid = mp;
   }
 
-  function drawTape() {
-    tape.innerHTML = prints.slice(-18).reverse().map((p, i) =>
-      `<span class="${p.s ? "s" : "b"}${i === 0 && !reduce ? " new" : ""}">${fmt(p.price)} <small>${p.qty.toFixed(4)}</small></span>`).join("");
-  }
-
-  let lastDraw = 0, lastTape = 0, lastOrder = 0;
+  let lastDraw = 0, lastOrder = 0;
   function frame(t) {
     if (book && dirty && t - lastDraw > (reduce ? 2000 : 120)) {
       // don't rebuild the ladder under a pressed button
       if (!ladder.matches(":active")) { drawDepth(); drawLadder(); dirty = false; lastDraw = t; }
     }
-    if (tapeDirty && t - lastTape > (reduce ? 2000 : 300)) { drawTape(); tapeDirty = false; lastTape = t; }
     if (order && order.state === "resting" && t - lastOrder > 250) { renderOrder(); lastOrder = t; }
     requestAnimationFrame(frame);
   }
 
+  // The demo lives inside the LOB Execution Lab panel, so only open the feed
+  // while it is actually on screen, and close it again when it isn't.
+  let started = false, onScreen = false;
+  function wake() {
+    if (!onScreen || document.hidden) return;
+    resize();
+    if (!started) { started = true; connect(); requestAnimationFrame(frame); }
+    else if (mode === "paused") { gotData = false; connect(); }
+  }
+  function sleep() {
+    if (ws && mode === "live") { mode = "paused"; ws.close(); }
+  }
+  new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
+    onScreen ? wake() : sleep();
+  }).observe(canvas);
   addEventListener("resize", resize);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && ws && mode === "live") { mode = "paused"; ws.close(); }
-    else if (!document.hidden && mode === "paused") { gotData = false; connect(); }
-  });
-  resize();
-  connect();
-  requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange", () => (document.hidden ? sleep() : wake()));
 })();

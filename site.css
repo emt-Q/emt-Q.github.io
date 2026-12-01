@@ -227,3 +227,12 @@ html:not(.js) .panel .item + .item { border-top: 1px solid var(--line); padding-
   .contact-grid { grid-template-columns: 96px 1fr; gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .js .panel .item.on { animation: none; } }
+
+/* hero without the book: text plus portrait */
+.hero { grid-template-columns: minmax(0, 1fr) 260px; }
+.hero-portrait { margin: 0; align-self: center; }
+.book.demo { margin: 4px 0 16px; box-shadow: none; background: var(--panel-2); }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-portrait { max-width: 180px; order: -1; }
+}

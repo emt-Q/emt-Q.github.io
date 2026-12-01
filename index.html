@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 </head>
 <body>
 <a class="skip" href="#explore">Skip to projects</a>
@@ -20,9 +20,7 @@
   <nav aria-label="Main">
     <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#recognition">Education</a><a href="#contact">Contact</a>
   </nav>
-  <div class="ticker" aria-live="off"><span class="sym">BTCUSDT</span> <span id="tick-px">—</span> <span id="tick-dir" class="dir"></span></div>
 </header>
-<div class="tape" aria-hidden="true"><div class="tape-label">prints</div><div class="tape-track" id="tape"></div></div>
 
 <main id="top">
 <section class="hero">
@@ -39,29 +37,14 @@
     </div>
   </div>
 
-  <figure class="book" aria-label="BTCUSDT order book">
-    <figcaption class="book-head">
-      <span>BTCUSDT · top of book</span>
-      <span id="book-status" class="status">connecting…</span>
-    </figcaption>
-    <canvas id="depth" height="200" aria-hidden="true"></canvas>
-    <p class="try">Try it: click a price to rest a 0.001 BTC limit order there. Bids buy, asks sell.</p>
-    <div class="ladder" id="ladder" role="group" aria-label="Order book levels, click one to place a limit order"></div>
-    <div class="qi">
-      <span class="qi-label">queue imbalance</span>
-      <div class="qi-bar"><i id="qi-fill"></i></div>
-      <span id="qi-val" class="qi-val">0.00</span>
-    </div>
-    <div class="order" id="order" aria-live="polite" hidden></div>
-    <p class="book-note">Streamed from Binance's public market-data feed in your browser; your order is simulated (nothing is sent anywhere). Its queue position uses the same FIFO idea as <a href="https://github.com/emt-Q/lob-execution-lab">LOB Execution Lab</a>, in a simpler form: prints at your price eat the queue in front of you, and a shrinking level is treated as cancels ahead of you.</p>
-  </figure>
+  <figure class="portrait hero-portrait"><img src="portrait.jpg" alt="Emmett Qin with a medal" width="460" height="460" fetchpriority="high"></figure>
 </section>
 
 <section id="explore" class="section">
-  <h2>Projects, experience and education</h2>
+  <h2>Projects, experience, education and awards</h2>
   <p class="hint">Select a row to read the details. Arrow keys move up and down.</p>
   <div class="explorer">
-    <nav class="rows" aria-label="Projects, experience and education">
+    <nav class="rows" aria-label="Projects, experience, education and awards">
       <p class="group" id="work">Projects</p>
       <a class="row p" href="#i-lob"><span>LOB Execution Lab</span><span>Sep 2026 – present</span></a>
       <a class="row p" href="#i-qfl"><span>Quant Factor Lab</span><span>Sep 2026 – present</span></a>
@@ -76,13 +59,17 @@
       <a class="row e" href="#i-ctba" style="--m:10"><b></b><span>Co-founder &amp; Director, CTB Alumni Academic Association</span><span>Sep 2025 – Jun 2026</span></a>
       <a class="row e" href="#i-ja" style="--m:22"><b></b><span>Club President, Junior Achievement</span><span>Sep 2023 – Jun 2025</span></a>
 
-      <p class="group" id="recognition">Education &amp; awards</p>
+      <p class="group" id="recognition">Education</p>
       <a class="row d" href="#i-uiuc"><span>University of Illinois Urbana-Champaign</span><span>Expected May 2030</span></a>
       <a class="row d" href="#i-datong"><span>Shanghai Datong High School</span><span>2023 – 2026</span></a>
+
+      <p class="group" id="awards">Awards</p>
       <a class="row d" href="#i-wq"><span>WorldQuant BRAIN Challenge, Gold Level</span><span>2026</span></a>
       <a class="row d" href="#i-bpho"><span>British Physics Olympiad, Global Gold</span><span>2024</span></a>
       <a class="row d" href="#i-cap"><span>CAP High School Prize, National Silver</span><span>2025</span></a>
       <a class="row d" href="#i-ctbf"><span>China Thinks Big Global Finals, Bronze</span><span>2025</span></a>
+
+      <p class="group" id="skills">Skills</p>
       <a class="row d" href="#i-skills"><span>Technical skills</span><span></span></a>
     </nav>
 
@@ -97,6 +84,22 @@
           <div><dt>edge at 100 ms latency</dt><dd>+0.15 bps</dd></div>
           <div><dt>after 10 bps fees</dt><dd class="neg">≈ −10 bps</dd></div>
         </dl>
+      <figure class="book demo" aria-label="Live BTCUSDT order book demo">
+          <figcaption class="book-head">
+            <span>Live demo · BTCUSDT top of book</span>
+            <span id="book-status" class="status">connecting…</span>
+          </figcaption>
+          <canvas id="depth" height="200" aria-hidden="true"></canvas>
+          <p class="try">Try it: click a price to rest a 0.001 BTC limit order there. Bids buy, asks sell.</p>
+          <div class="ladder" id="ladder" role="group" aria-label="Order book levels, click one to place a limit order"></div>
+          <div class="qi">
+            <span class="qi-label">queue imbalance</span>
+            <div class="qi-bar"><i id="qi-fill"></i></div>
+            <span id="qi-val" class="qi-val">0.00</span>
+          </div>
+          <div class="order" id="order" aria-live="polite" hidden></div>
+          <p class="book-note">Streamed from Binance's public market-data feed in your browser; your order is simulated (nothing is sent anywhere). Its queue position uses the same FIFO idea as the backtester, in a simpler form: prints at your price eat the queue in front of you, and a shrinking level is treated as cancels ahead of you.</p>
+        </figure>
         <p>Sequence-checked book reconstruction from REST snapshots and diff-depth streams, FIFO queue-position fills with 0–100 ms latency, and a short-horizon order-flow forecast (queue imbalance, microprice, OFI) driving four execution strategies. Results come from 2.4 hours of live data in 3 sessions.</p>
         <p>Leakage checks behave like a real signal: lagged features decay smoothly, shuffled labels fall to chance, a one-update stale forecast keeps 87% of the edge, and a time-shuffled placebo drops to the no-signal level. A pre-registered holdout test on newer data is pending. Every strategy still loses money after exchange fees; the result is about relative execution quality.</p>
         <p class="go"><a href="https://github.com/emt-Q/lob-execution-lab">Code on GitHub ↗</a></p>
@@ -201,8 +204,7 @@
 
 <section id="contact" class="section contact">
   <h2>Contact</h2>
-  <div class="contact-grid">
-    <figure class="portrait"><img src="portrait.jpg" alt="Emmett Qin with a medal" width="460" height="460" loading="lazy"></figure>
+  <div>
     <div>
       <p>For research, projects, or a conversation: <a href="mailto:emmettq3@illinois.edu">emmettq3@illinois.edu</a></p>
       <p class="muted">Urbana–Champaign, Illinois · <a href="https://www.linkedin.com/in/emmett-qin-b122a6406/">LinkedIn</a> · <a href="https://github.com/emt-Q">GitHub</a></p>
@@ -212,7 +214,7 @@
 </main>
 
 <footer><span>© 2026 Emmett (Aoyu) Qin</span><a href="#top">back to top ↑</a></footer>
-<script src="book.js?v=3" defer></script>
-<script src="explore.js?v=3" defer></script>
+<script src="book.js?v=7" defer></script>
+<script src="explore.js?v=7" defer></script>
 </body>
 </html>

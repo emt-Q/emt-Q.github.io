@@ -10,15 +10,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
-<a class="skip" href="#work">Skip to projects</a>
+<a class="skip" href="#explore">Skip to projects</a>
 
 <header class="topbar">
   <a class="mark" href="#top" aria-label="Back to top">eq<span>.</span></a>
   <nav aria-label="Main">
-    <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a>
+    <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#recognition">Education</a><a href="#contact">Contact</a>
   </nav>
   <div class="ticker" aria-live="off"><span class="sym">BTCUSDT</span> <span id="tick-px">—</span> <span id="tick-dir" class="dir"></span></div>
 </header>
@@ -57,99 +57,162 @@
   </figure>
 </section>
 
-<section id="work" class="section">
-  <h2><span class="num">01</span> Selected projects</h2>
+<section id="explore" class="section">
+  <h2>Projects, experience and education</h2>
+  <p class="hint">Select a row to read the details. Arrow keys move up and down.</p>
+  <div class="explorer">
+    <nav class="rows" aria-label="Projects, experience and education">
+      <p class="group" id="work">Projects</p>
+      <a class="row p" href="#i-lob"><span>LOB Execution Lab</span><span>Sep 2026 – present</span></a>
+      <a class="row p" href="#i-qfl"><span>Quant Factor Lab</span><span>Sep 2026 – present</span></a>
+      <a class="row p" href="#i-cinder"><span>Cinder</span><span>in development</span></a>
 
-  <article class="ticket">
-    <div class="ticket-top"><span class="tag">execution · python · financial engineering club</span><a href="https://github.com/emt-Q/lob-execution-lab">code ↗</a></div>
-    <h3>LOB Execution Lab</h3>
-    <p>When does posting a limit order beat crossing the spread, once queue position, latency and adverse selection are modeled? An execution backtester on live Binance BTCUSDT order book data.</p>
-    <dl class="stats">
-      <div><dt>edge vs. market orders, 0 ms</dt><dd>+0.23 bps</dd></div>
-      <div><dt>t-stat (600 paired orders)</dt><dd>5.5</dd></div>
-      <div><dt>edge at 100 ms latency</dt><dd>+0.15 bps</dd></div>
-      <div><dt>after 10 bps fees</dt><dd class="neg">≈ −10 bps</dd></div>
-    </dl>
-    <details><summary>Method and caveats</summary>
-      <p>Sequence-checked book reconstruction from REST snapshots and diff-depth streams, FIFO queue-position fills with 0–100 ms latency, and a short-horizon order-flow forecast (queue imbalance, microprice, OFI) driving four execution strategies. Results come from 2.4 hours of live data in 3 sessions.</p>
-      <p>Leakage checks behave like a real signal: lagged features decay smoothly, shuffled labels fall to chance, a one-update stale forecast keeps 87% of the edge, and a time-shuffled placebo drops to the no-signal level. A pre-registered holdout test on newer data is pending. Every strategy still loses money after exchange fees; the result is about relative execution quality.</p>
-    </details>
-  </article>
+      <p class="group" id="experience">Experience</p>
+      <a class="row e" href="#i-fec" style="--m:3"><b></b><span>Quantitative Analyst, Financial Engineering Club</span><span>Sep 2026 – present</span></a>
+      <a class="row e" href="#i-lri" style="--m:3"><b></b><span>Flight Control Engineer, Liquid Rocketry at Illinois</span><span>Sep 2026 – present</span></a>
+      <a class="row e" href="#i-gto" style="--m:3"><b></b><span>Member, GTO Illini</span><span>Sep 2026 – present</span></a>
+      <a class="row e" href="#i-icon" style="--m:3"><b></b><span>International Consultant, ICON</span><span>Sep 2026 – present</span></a>
+      <a class="row e" href="#i-ctb" style="--m:13"><b></b><span>Vice President of Operations, China Thinks Big</span><span>Aug 2025 – Aug 2026</span></a>
+      <a class="row e" href="#i-ctba" style="--m:10"><b></b><span>Co-founder &amp; Director, CTB Alumni Academic Association</span><span>Sep 2025 – Jun 2026</span></a>
+      <a class="row e" href="#i-ja" style="--m:22"><b></b><span>Club President, Junior Achievement</span><span>Sep 2023 – Jun 2025</span></a>
 
-  <article class="ticket">
-    <div class="ticket-top"><span class="tag">factor research · python</span><a href="https://github.com/emt-Q/quant-factor-lab">code ↗</a></div>
-    <h3>Quant Factor Lab</h3>
-    <p>A cross-sectional factor pipeline: signal construction, IC and Rank-IC tests, Benjamini–Hochberg–Yekutieli false-discovery control, and an out-of-sample long-short backtest after costs.</p>
-    <dl class="stats">
-      <div><dt>synthetic: planted factors found</dt><dd>7 / 9</dd></div>
-      <div><dt>planted noise rejected</dt><dd>2 / 2</dd></div>
-      <div><dt>20 US large caps, 2019–2024</dt><dd>0 pass</dd></div>
-    </dl>
-    <details><summary>Method and caveats</summary>
-      <p>On real data no factor survives FDR control, and the pipeline says so instead of picking the best-looking one. Fundamentals that are not point-in-time are excluded, and regression tests guard against a one-day look-ahead that the backtest used to have. Twenty stocks is too narrow a cross-section for real power; widening it is the next step.</p>
-    </details>
-  </article>
+      <p class="group" id="recognition">Education &amp; awards</p>
+      <a class="row d" href="#i-uiuc"><span>University of Illinois Urbana-Champaign</span><span>Expected May 2030</span></a>
+      <a class="row d" href="#i-datong"><span>Shanghai Datong High School</span><span>2023 – 2026</span></a>
+      <a class="row d" href="#i-wq"><span>WorldQuant BRAIN Challenge, Gold Level</span><span>2026</span></a>
+      <a class="row d" href="#i-bpho"><span>British Physics Olympiad, Global Gold</span><span>2024</span></a>
+      <a class="row d" href="#i-cap"><span>CAP High School Prize, National Silver</span><span>2025</span></a>
+      <a class="row d" href="#i-ctbf"><span>China Thinks Big Global Finals, Bronze</span><span>2025</span></a>
+      <a class="row d" href="#i-skills"><span>Technical skills</span><span></span></a>
+    </nav>
 
-  <article class="ticket">
-    <div class="ticket-top"><span class="tag">game development · co-founder · unity, c#</span><a href="https://cinderduel.com/">website ↗</a></div>
-    <h3>Cinder</h3>
-    <p>A top-down pixel sword game for Windows and macOS, in development: up to 5v5 plant-and-defuse matches, free-for-all brawls and a siege mode, played over UDP.</p>
-    <details><summary>Technical details</summary>
-      <p>Authoritative dedicated server with a fixed 60 Hz simulation and 30 Hz snapshots, client-side prediction and reconciliation, interpolated remote players, and adaptive-skill bots that play as coordinated teams. Edit-mode tests cover combat, collision, rounds and snapshot encoding; every push builds the Windows and macOS players in CI. Not released yet.</p>
-    </details>
-  </article>
-  <p class="fine">Simulated and historical results are not live trading performance. Full numbers live in each repository.</p>
-</section>
-
-<section id="experience" class="section">
-  <h2><span class="num">02</span> Experience</h2>
-  <ol class="timeline">
-    <li><time>Sep 2026 –</time><div><h3>Quantitative Analyst</h3><p class="org">Financial Engineering Club · UIUC</p><p>Building LOB Execution Lab: an execution backtester on live Binance BTCUSDT data with queue-position, latency and leakage testing.</p></div></li>
-    <li><time>Sep 2026 –</time><div><h3>Flight Control Engineer</h3><p class="org">Liquid Rocketry at Illinois</p><p>Design, integration and testing of avionics and control subsystems for liquid-fueled rockets, with the propulsion, structures and operations teams.</p></div></li>
-    <li><time>Sep 2026 –</time><div><h3>Member</h3><p class="org">GTO Illini · poker strategy</p><p>Game-theory-optimal strategy and poker-bot development.</p></div></li>
-    <li><time>Sep 2026 –</time><div><h3>International Consultant</h3><p class="org">International Consulting Network · ICON</p><p>Cross-university teams delivering market-entry, competitive-analysis and forecasting projects for international clients.</p></div></li>
-    <li><time>Aug 2025 – Aug 2026</time><div><h3>Vice President of Operations</h3><p class="org">China Thinks Big · National Committee</p><p>Co-managed nationwide operations serving 10,000+ students across 500+ schools.</p></div></li>
-    <li><time>Sep 2025 – Jun 2026</time><div><h3>Co-founder &amp; Director</h3><p class="org">CTB Alumni Academic Association</p><p>Co-founded a nationwide academic association for China Thinks Big alumni.</p></div></li>
-    <li><time>Sep 2023 – Jun 2025</time><div><h3>Club President</h3><p class="org">Junior Achievement · Shanghai Datong High School</p><p>Finance workshops and business-analysis panels with professionals from CIB, HSBC and ChinaAMC.</p></div></li>
-  </ol>
-</section>
-
-<section id="recognition" class="section">
-  <h2><span class="num">03</span> Education &amp; recognition</h2>
-  <div class="edu">
-    <figure class="portrait"><img src="portrait.jpg" alt="Emmett Qin with a medal" width="460" height="460" loading="lazy"></figure>
-    <div>
-      <div class="edu-row"><h3>University of Illinois Urbana-Champaign</h3><span>Expected May 2030</span></div>
-      <p class="org">B.S. in Physics (Computational Physics) · Grainger College of Engineering</p>
-      <table class="fills">
-        <thead><tr><th>award</th><th>result</th><th>year</th></tr></thead>
-        <tbody>
-          <tr><td>WorldQuant BRAIN Challenge</td><td>Gold Level</td><td>2026</td></tr>
-        </tbody>
-      </table>
-      <div class="edu-row"><h3>Shanghai Datong High School</h3><span>2023 – 2026</span></div>
-      <p class="org">CGPA 95.3/100 (top 5%)</p>
-      <table class="fills">
-        <thead><tr><th>award</th><th>result</th><th>year</th></tr></thead>
-        <tbody>
-          <tr><td>British Physics Olympiad 2024–25, Round 1</td><td>Global Gold</td><td>2024</td></tr>
-          <tr><td>Canadian Association of Physicists High School Prize</td><td>National Silver</td><td>2025</td></tr>
-          <tr><td>China Thinks Big Global Finals (2,000+ teams)</td><td>Bronze, 3rd</td><td>2025</td></tr>
-        </tbody>
-      </table>
-      <p class="tools"><span>Python</span><span>SQL</span><span>Java</span><span>JavaScript</span><span>NumPy</span><span>pandas</span><span>scikit-learn</span><span>pytest</span><span>GitHub Actions</span></p>
+    <div class="panel">
+      <article class="item" id="i-lob">
+        <p class="kicker2">Project · Sep 2026 – present · Python · Financial Engineering Club</p>
+        <h3>LOB Execution Lab</h3>
+        <p>When does posting a limit order beat crossing the spread, once queue position, latency and adverse selection are modeled? An execution backtester on live Binance BTCUSDT order book data.</p>
+        <dl class="stats">
+          <div><dt>edge vs. market orders, 0 ms</dt><dd>+0.23 bps</dd></div>
+          <div><dt>t-stat (600 paired orders)</dt><dd>5.5</dd></div>
+          <div><dt>edge at 100 ms latency</dt><dd>+0.15 bps</dd></div>
+          <div><dt>after 10 bps fees</dt><dd class="neg">≈ −10 bps</dd></div>
+        </dl>
+        <p>Sequence-checked book reconstruction from REST snapshots and diff-depth streams, FIFO queue-position fills with 0–100 ms latency, and a short-horizon order-flow forecast (queue imbalance, microprice, OFI) driving four execution strategies. Results come from 2.4 hours of live data in 3 sessions.</p>
+        <p>Leakage checks behave like a real signal: lagged features decay smoothly, shuffled labels fall to chance, a one-update stale forecast keeps 87% of the edge, and a time-shuffled placebo drops to the no-signal level. A pre-registered holdout test on newer data is pending. Every strategy still loses money after exchange fees; the result is about relative execution quality.</p>
+        <p class="go"><a href="https://github.com/emt-Q/lob-execution-lab">Code on GitHub ↗</a></p>
+      </article>
+      <article class="item" id="i-qfl">
+        <p class="kicker2">Project · Sep 2026 – present · Python</p>
+        <h3>Quant Factor Lab</h3>
+        <p>A cross-sectional factor pipeline: signal construction, IC and Rank-IC tests, Benjamini–Hochberg–Yekutieli false-discovery control, and an out-of-sample long-short backtest after costs.</p>
+        <dl class="stats">
+          <div><dt>synthetic: planted factors found</dt><dd>7 / 9</dd></div>
+          <div><dt>planted noise rejected</dt><dd>2 / 2</dd></div>
+          <div><dt>20 US large caps, 2019–2024</dt><dd>0 pass</dd></div>
+        </dl>
+        <p>On real data no factor survives FDR control, and the pipeline says so instead of picking the best-looking one. Fundamentals that are not point-in-time are excluded, and regression tests guard against a one-day look-ahead that the backtest used to have. Twenty stocks is too narrow a cross-section for real power; widening it is the next step.</p>
+        <p class="go"><a href="https://github.com/emt-Q/quant-factor-lab">Code on GitHub ↗</a></p>
+      </article>
+      <article class="item" id="i-cinder">
+        <p class="kicker2">Project · Co-founder · Unity, C#</p>
+        <h3>Cinder</h3>
+        <p>A top-down pixel sword game for Windows and macOS, in development: up to 5v5 plant-and-defuse matches, free-for-all brawls and a siege mode, played over UDP.</p>
+        <p>Authoritative dedicated server with a fixed 60 Hz simulation and 30 Hz snapshots, client-side prediction and reconciliation, interpolated remote players, and adaptive-skill bots that play as coordinated teams. Edit-mode tests cover combat, collision, rounds and snapshot encoding; every push builds the Windows and macOS players in CI. Not released yet.</p>
+        <p class="go"><a href="https://cinderduel.com/">cinderduel.com ↗</a></p>
+      </article>
+      <article class="item" id="i-fec">
+        <p class="kicker2">Experience · Sep 2026 – present</p>
+        <h3>Quantitative Analyst</h3><p class="org">Financial Engineering Club · UIUC</p>
+        <p>Building LOB Execution Lab: an execution backtester on live Binance BTCUSDT data with queue-position, latency and leakage testing.</p>
+        <p class="go"><a href="#i-lob">See the project →</a></p>
+      </article>
+      <article class="item" id="i-lri">
+        <p class="kicker2">Experience · Sep 2026 – present</p>
+        <h3>Flight Control Engineer</h3><p class="org">Liquid Rocketry at Illinois</p>
+        <p>Design, integration and testing of avionics and control subsystems for liquid-fueled rockets, with the propulsion, structures and operations teams, from component-level bench tests through integrated vehicle testing.</p>
+      </article>
+      <article class="item" id="i-gto">
+        <p class="kicker2">Experience · Sep 2026 – present</p>
+        <h3>Member</h3><p class="org">GTO Illini · poker strategy club</p>
+        <p>Quantitative analysis of game-theory-optimal poker strategy and poker-bot development. Played in the club's internal tournament.</p>
+      </article>
+      <article class="item" id="i-icon">
+        <p class="kicker2">Experience · Sep 2026 – present · Champaign, Illinois</p>
+        <h3>International Consultant</h3><p class="org">International Consulting Network · ICON</p>
+        <p>Cross-cultural, cross-university teams delivering consulting projects for international clients: market entry, competitive landscape analysis, financial forecasting, technology transformation and human capital, with final deliverables presented live to clients.</p>
+      </article>
+      <article class="item" id="i-ctb">
+        <p class="kicker2">Experience · Aug 2025 – Aug 2026</p>
+        <h3>Vice President of Operations</h3><p class="org">China Thinks Big · National Committee</p>
+        <p>Co-managed nationwide operations serving 10,000+ students across 500+ schools; led recruitment, regional coordination and community operations, and built a national outreach system for high-school innovation projects.</p>
+      </article>
+      <article class="item" id="i-ctba">
+        <p class="kicker2">Experience · Sep 2025 – Jun 2026</p>
+        <h3>Co-founder &amp; Director</h3><p class="org">CTB Alumni Academic Association</p>
+        <p>Co-founded a nationwide academic association connecting China Thinks Big alumni, and organized innovation-project panels connecting students and alumni.</p>
+      </article>
+      <article class="item" id="i-ja">
+        <p class="kicker2">Experience · Sep 2023 – Jun 2025</p>
+        <h3>Club President</h3><p class="org">Junior Achievement · Shanghai Datong High School</p>
+        <p>Designed and delivered workshops on financial markets, real estate finance and call/put options, and organized business-analysis panels with professionals from CIB, HSBC and ChinaAMC.</p>
+      </article>
+      <article class="item" id="i-uiuc">
+        <p class="kicker2">Education · Expected May 2030</p>
+        <h3>University of Illinois Urbana-Champaign</h3><p class="org">B.S. in Physics (Computational Physics) · Grainger College of Engineering</p>
+        <p>Coursework: MATH 241 Calculus III, PHYS 211 Mechanics, CS 124 Introduction to Computer Science I.</p>
+        <p>Award at UIUC: WorldQuant BRAIN Challenge, Gold Level (2026).</p>
+      </article>
+      <article class="item" id="i-datong">
+        <p class="kicker2">Education · 2023 – 2026</p>
+        <h3>Shanghai Datong High School</h3><p class="org">Shanghai, China</p>
+        <p>CGPA 95.3/100 (top 5%).</p>
+        <p>Awards: British Physics Olympiad 2024–25 Round 1, Global Gold; Canadian Association of Physicists High School Prize, National Silver; China Thinks Big Global Finals, Bronze Medal.</p>
+      </article>
+      <article class="item" id="i-wq">
+        <p class="kicker2">Award · 2026 · at UIUC</p>
+        <h3>WorldQuant BRAIN Challenge</h3><p class="org">Gold Level</p>
+        <p>Reached Gold Level in WorldQuant's BRAIN Challenge, which scores alpha signals submitted on the BRAIN research platform.</p>
+      </article>
+      <article class="item" id="i-bpho">
+        <p class="kicker2">Award · Nov 2024 · Shanghai Datong High School</p>
+        <h3>British Physics Olympiad 2024–25, Round 1</h3><p class="org">Global Gold</p>
+        <p>Gold award in Round 1 of the British Physics Olympiad, 2024–25 season.</p>
+      </article>
+      <article class="item" id="i-cap">
+        <p class="kicker2">Award · Apr 2025 · Shanghai Datong High School</p>
+        <h3>Canadian Association of Physicists High School Prize</h3><p class="org">National Silver</p>
+        <p>Silver in the Canadian Association of Physicists high school physics prize exam.</p>
+      </article>
+      <article class="item" id="i-ctbf">
+        <p class="kicker2">Award · Apr 2025 · Shanghai Datong High School</p>
+        <h3>China Thinks Big Global Finals</h3><p class="org">Bronze Medal, 3rd of 2,000+ teams</p>
+        <p>Third place in the Innovation Track of the China Thinks Big Global Finals, competing solo.</p>
+      </article>
+      <article class="item" id="i-skills">
+        <p class="kicker2">Skills</p>
+        <h3>Technical skills</h3>
+        <p class="tools"><span>Python</span><span>SQL</span><span>Java</span><span>JavaScript</span><span>NumPy</span><span>pandas</span><span>SciPy</span><span>scikit-learn</span><span>PyTorch</span><span>Matplotlib</span><span>pytest</span><span>Git</span><span>GitHub Actions</span></p>
+        <p>Methods: probability and statistics, hypothesis testing, multiple-testing control, backtesting, market microstructure. Languages: Mandarin (native), English (fluent).</p>
+      </article>
+      <p class="fine">Simulated and historical results are not live trading performance. Full numbers live in each repository.</p>
     </div>
   </div>
 </section>
 
 <section id="contact" class="section contact">
-  <h2><span class="num">04</span> Contact</h2>
-  <p>For research, projects, or a conversation: <a href="mailto:emmettq3@illinois.edu">emmettq3@illinois.edu</a></p>
-  <p class="muted">Urbana–Champaign, Illinois · <a href="https://www.linkedin.com/in/emmett-qin-b122a6406/">LinkedIn</a> · <a href="https://github.com/emt-Q">GitHub</a></p>
+  <h2>Contact</h2>
+  <div class="contact-grid">
+    <figure class="portrait"><img src="portrait.jpg" alt="Emmett Qin with a medal" width="460" height="460" loading="lazy"></figure>
+    <div>
+      <p>For research, projects, or a conversation: <a href="mailto:emmettq3@illinois.edu">emmettq3@illinois.edu</a></p>
+      <p class="muted">Urbana–Champaign, Illinois · <a href="https://www.linkedin.com/in/emmett-qin-b122a6406/">LinkedIn</a> · <a href="https://github.com/emt-Q">GitHub</a></p>
+    </div>
+  </div>
 </section>
 </main>
 
 <footer><span>© 2026 Emmett (Aoyu) Qin</span><a href="#top">back to top ↑</a></footer>
-<script src="book.js" defer></script>
+<script src="book.js?v=3" defer></script>
+<script src="explore.js?v=3" defer></script>
 </body>
 </html>

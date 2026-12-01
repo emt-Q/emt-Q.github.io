@@ -77,9 +77,9 @@
         <h3>LOB Execution Lab</h3>
         <p>An execution backtester on live Binance BTCUSDT data that compares limit orders with market orders, modeling queue position, latency and adverse selection.</p>
         <dl class="stats">
-          <div><dt>edge vs. market orders, 0 ms</dt><dd>+0.23 bps</dd></div>
-          <div><dt>t-stat (600 paired orders)</dt><dd>5.5</dd></div>
-          <div><dt>edge at 100 ms latency</dt><dd>+0.15 bps</dd></div>
+          <div><dt>edge vs. market orders, 0 ms</dt><dd>+0.16 bps</dd></div>
+          <div><dt>t-stat (~1,000 paired orders)</dt><dd>11.2</dd></div>
+          <div><dt>edge at 100 ms latency</dt><dd>+0.09 bps</dd></div>
           <div><dt>after 10 bps fees</dt><dd class="neg">≈ −10 bps</dd></div>
         </dl>
       <figure class="book demo" aria-label="Live BTCUSDT order book demo">
@@ -98,8 +98,8 @@
           <div class="order" id="order" aria-live="polite" hidden></div>
           <p class="book-note">Streamed from Binance's public market-data feed in your browser; your order is simulated (nothing is sent anywhere). Its queue position uses the same FIFO idea as the backtester, in a simpler form: prints at your price eat the queue in front of you, and a shrinking level is treated as cancels ahead of you.</p>
         </figure>
-        <p>Sequence-checked book reconstruction from REST snapshots and diff-depth streams, FIFO queue-position fills with 0–100 ms latency, and a short-horizon order-flow forecast (queue imbalance, microprice, OFI) driving four execution strategies. Results come from 2.4 hours of live data in 3 sessions.</p>
-        <p>Leakage checks behave like a real signal: lagged features decay smoothly, shuffled labels fall to chance, a one-update stale forecast keeps 87% of the edge, and a time-shuffled placebo drops to the no-signal level. A pre-registered holdout test on newer data is pending. Every strategy still loses money after exchange fees; the result is about relative execution quality.</p>
+        <p>The numbers above come from a pre-registered holdout test: parameters, code hashes and pass rules were frozen and pushed before 5 hours of new BTCUSDT data were looked at. All three tests passed, and the gap was positive in every one of the 5 hours. The strategy fills almost everything with market orders; its edge is in timing them with a short-horizon order-flow forecast (queue imbalance, microprice, OFI).</p>
+        <p>On the 2.4 hours used for development the gap was larger (0.23 bps, t = 5.5), so the holdout number is the one to trust. Leakage checks behave like a real signal: shuffled labels fall to chance and a one-update stale forecast keeps 87% of the edge. Every strategy still loses money after exchange fees; the result is about execution quality.</p>
         <p class="go"><a href="https://github.com/emt-Q/lob-execution-lab">Code on GitHub ↗</a></p>
       </article>
       <article class="item" id="i-qfl">

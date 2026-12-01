@@ -14,7 +14,7 @@
   --display: "Space Grotesk", var(--sans);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
@@ -158,3 +158,31 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px 40px; display: fl
 .org + .edu-row, .fills + .edu-row { margin-top: 18px; }
 .fills { margin: 10px 0 0; }
 .fills + .tools { margin-top: 18px; }
+
+/* trade tape */
+.tape { position: sticky; top: 53px; z-index: 9; display: flex; align-items: center; height: 30px; overflow: hidden;
+  background: rgba(12,16,15,.9); border-bottom: 1px solid var(--line); font: 12px var(--mono); }
+.tape-label { flex: none; padding: 0 12px 0 max(16px, calc((100vw - 1120px) / 2)); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.tape-track { display: flex; gap: 22px; white-space: nowrap; overflow: hidden; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.tape-track span { flex: none; }
+.tape-track .b { color: var(--bid); } .tape-track .s { color: var(--ask); }
+.tape-track .new { animation: flash .6s ease-out; }
+@keyframes flash { from { background: rgba(204,244,119,.18); } to { background: transparent; } }
+
+/* clickable ladder + simulated order */
+.try { font: 12px var(--mono); color: var(--muted); margin: 10px 0 4px; }
+.lvl { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.lvl:hover { outline: 1px solid var(--line); }
+.lvl:focus-visible { outline: 1px solid var(--bid); }
+.lvl.mine { outline: 1px dashed var(--head); }
+.lvl.mine span:first-child::before { content: "► "; color: var(--head); }
+.order { margin-top: 12px; border: 1px solid var(--line); background: var(--panel-2); padding: 10px 12px; font: 12.5px/1.55 var(--mono); }
+.order .row { display: flex; justify-content: space-between; gap: 10px; }
+.order .k { color: var(--muted); }
+.order .good { color: var(--bid); } .order .bad { color: var(--ask); }
+.order p { margin: 8px 0 0; font-family: var(--sans); font-size: 13.5px; }
+.order button { margin-top: 8px; font: 12px var(--mono); background: none; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; cursor: pointer; }
+.order button:hover { color: var(--head); border-color: var(--head); }
+.order .q { height: 4px; background: var(--line); margin: 6px 0 2px; }
+.order .q i { display: block; height: 100%; background: var(--head); transition: width .2s; }
+@media (prefers-reduced-motion: reduce) { .tape-track .new { animation: none; } }

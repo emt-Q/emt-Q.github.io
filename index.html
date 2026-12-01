@@ -22,6 +22,7 @@
   </nav>
   <div class="ticker" aria-live="off"><span class="sym">BTCUSDT</span> <span id="tick-px">—</span> <span id="tick-dir" class="dir"></span></div>
 </header>
+<div class="tape" aria-hidden="true"><div class="tape-label">prints</div><div class="tape-track" id="tape"></div></div>
 
 <main id="top">
 <section class="hero">
@@ -44,13 +45,15 @@
       <span id="book-status" class="status">connecting…</span>
     </figcaption>
     <canvas id="depth" height="200" aria-hidden="true"></canvas>
-    <div class="ladder" id="ladder" aria-hidden="true"></div>
+    <p class="try">Try it: click a price to rest a 0.001 BTC limit order there. Bids buy, asks sell.</p>
+    <div class="ladder" id="ladder" role="group" aria-label="Order book levels, click one to place a limit order"></div>
     <div class="qi">
       <span class="qi-label">queue imbalance</span>
       <div class="qi-bar"><i id="qi-fill"></i></div>
       <span id="qi-val" class="qi-val">0.00</span>
     </div>
-    <p class="book-note">Streamed from Binance's public market-data feed in your browser. Queue imbalance is one of the order-flow features in <a href="https://github.com/emt-Q/lob-execution-lab">LOB Execution Lab</a>.</p>
+    <div class="order" id="order" aria-live="polite" hidden></div>
+    <p class="book-note">Streamed from Binance's public market-data feed in your browser; your order is simulated (nothing is sent anywhere). Its queue position uses the same FIFO idea as <a href="https://github.com/emt-Q/lob-execution-lab">LOB Execution Lab</a>, in a simpler form: prints at your price eat the queue in front of you, and a shrinking level is treated as cancels ahead of you.</p>
   </figure>
 </section>
 
